@@ -11,7 +11,7 @@ use std::path::Path;
 /// See <https://www.kernel.org/doc/Documentation/sysctl/fs.txt> and
 /// <https://man7.org/linux/man-pages/man5/proc.5.html>.
 ///
-#[cfg_attr(docsrs, doc(cfg(any(target_os = "linux", target_os = "android"))))]
+#[cfg_attr(docsrs, doc(cfg(any(any(target_os = "linux", target_os = "runixos"), target_os = "android"))))]
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 #[non_exhaustive]
 pub struct SysLimits {
@@ -40,7 +40,7 @@ pub struct SysLimits {
 /// File descriptor usage statistics from `/proc/sys/fs/file-nr`.
 ///
 /// **Note:** The "free" field has been deprecated since Linux 2.6 and is always 0 in modern kernels.
-#[cfg_attr(docsrs, doc(cfg(any(target_os = "linux", target_os = "android"))))]
+#[cfg_attr(docsrs, doc(cfg(any(any(target_os = "linux", target_os = "runixos"), target_os = "android"))))]
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct FileNr {
     /// Number of allocated file descriptors.
@@ -62,7 +62,7 @@ impl SysLimits {
     ///
     /// # Examples
     /// ```no_run
-    /// # #[cfg(any(target_os = "linux", target_os = "android"))]
+    /// # #[cfg(any(any(target_os = "linux", target_os = "runixos"), target_os = "android"))]
     /// # {
     /// use rlimit::SysLimits;
     ///
@@ -96,7 +96,7 @@ impl SysLimits {
     ///
     /// # Examples
     /// ```no_run
-    /// # #[cfg(any(target_os = "linux", target_os = "android"))]
+    /// # #[cfg(any(any(target_os = "linux", target_os = "runixos"), target_os = "android"))]
     /// # {
     /// use rlimit::SysLimits;
     ///
@@ -120,7 +120,7 @@ impl SysLimits {
     ///
     /// # Examples
     /// ```no_run
-    /// # #[cfg(any(target_os = "linux", target_os = "android"))]
+    /// # #[cfg(any(any(target_os = "linux", target_os = "runixos"), target_os = "android"))]
     /// # {
     /// use rlimit::SysLimits;
     ///
@@ -189,7 +189,7 @@ mod tests {
         let result = SysLimits::read();
 
         // Should succeed on Linux/Android systems
-        if cfg!(any(target_os = "linux", target_os = "android")) {
+        if cfg!(any(any(target_os = "linux", target_os = "runixos"), target_os = "android")) {
             let limits = result.unwrap();
 
             // At least one of the fields should be populated

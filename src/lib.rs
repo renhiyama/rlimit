@@ -109,7 +109,7 @@ group! {
     pub use self::resource::Resource;
 }
 
-#[cfg(any(doc, target_os = "linux", target_os = "android"))]
+#[cfg(any(doc, any(target_os = "linux", target_os = "runixos"), target_os = "android"))]
 group! {
     mod proc_limits;
 
@@ -131,7 +131,7 @@ mod tests {
     #[allow(clippy::assertions_on_constants)]
     #[test]
     fn build_cfg() {
-        if cfg!(target_os = "linux") || cfg!(target_os = "android") {
+        if cfg!(any(target_os = "linux", target_os = "runixos")) || cfg!(target_os = "android") {
             assert!(cfg!(rlimit__has_prlimit64));
             assert!(cfg!(not(rlimit__get_kern_max_files_per_proc)));
         }

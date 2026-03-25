@@ -68,8 +68,8 @@ pub fn getrlimit(resource: Resource) -> io::Result<(u64, u64)> {
 
 /// The type of a process ID
 #[allow(non_camel_case_types)]
-#[cfg_attr(docsrs, doc(cfg(any(target_os = "linux", target_os = "android"))))]
-#[cfg(any(doc, target_os = "linux", target_os = "android"))]
+#[cfg_attr(docsrs, doc(cfg(any(any(target_os = "linux", target_os = "runixos"), target_os = "android"))))]
+#[cfg(any(doc, any(target_os = "linux", target_os = "runixos"), target_os = "android"))]
 pub type pid_t = i32;
 
 /// Set and get the resource limits of an arbitrary process.
@@ -77,7 +77,7 @@ pub type pid_t = i32;
 /// See <https://man7.org/linux/man-pages/man2/prlimit.2.html>
 #[allow(clippy::unnecessary_min_or_max)]
 #[inline]
-#[cfg_attr(docsrs, doc(cfg(any(target_os = "linux", target_os = "android"))))]
+#[cfg_attr(docsrs, doc(cfg(any(any(target_os = "linux", target_os = "runixos"), target_os = "android"))))]
 #[cfg(any(doc, rlimit__has_prlimit64))]
 pub fn prlimit(
     pid: pid_t,
